@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cream:    #FFF8F0;
+    --amber:    #C17817;
+    --amber-dk: #9A5F10;
+    --amber-lt: #F5E6C8;
+    --charcoal: #1A1A1A;
+    --gray:     #6B6B6B;
+    --gray-lt:  #F0EBE3;
+    --red:      #D94F3D;
+    --green:    #3B7D4A;
+    --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-body: "Avenir Next", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    --font-farsi: "Vazirmatn", "IRANSansX", "IRANSans", Tahoma, sans-serif;
+    --font-nastaliq: "IranNastaliq", "Urdu Typesetting", "Noto Nastaliq Urdu", serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body), sans-serif;
+    background-color: var(--cream);
+    color: var(--charcoal);
+  }
+
+  body[data-language='fa'] {
+    font-family: var(--font-farsi), var(--font-body), sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), serif;
+  }
+
+  body[data-language='fa'] h1,
+  body[data-language='fa'] h2,
+  body[data-language='fa'] h3,
+  body[data-language='fa'] h4 {
+    font-family: var(--font-nastaliq), var(--font-farsi), serif;
+    line-height: 1.8;
+  }
+}
+
+@layer utilities {
+  .bg-cream    { background-color: var(--cream); }
+  .bg-amber    { background-color: var(--amber); }
+  .bg-amber-lt { background-color: var(--amber-lt); }
+  .bg-gray-lt  { background-color: var(--gray-lt); }
+  .text-charcoal { color: var(--charcoal); }
+  .text-amber  { color: var(--amber); }
+  .text-gray   { color: var(--gray); }
+  .text-red    { color: var(--red); }
+  .text-green  { color: var(--green); }
+  .border-amber { border-color: var(--amber); }
+  .border-amber-lt { border-color: var(--amber-lt); }
+  .font-farsi-display { font-family: var(--font-nastaliq), var(--font-farsi), serif; }
+  .font-farsi-body { font-family: var(--font-farsi), var(--font-body), sans-serif; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--amber-lt); border-radius: 3px; }
+
+/* Smooth transitions */
+* { transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+    transition-duration: 150ms; transition-timing-function: ease; }
+
+/* Focus styles */
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+[dir='rtl'] .rtl-flip {
+  transform: scaleX(-1);
+}
